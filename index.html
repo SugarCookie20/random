@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference List</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root{
+            --bg:#f4f7fb;
+            --card:#ffffff;
+            --border:#e5e7eb;
+            --text:#1f2937;
+            --muted:#6b7280;
+            --blue:#3466ff;
+            --green-dark:#16a34a;
+            --green-light:#22c55e;
+            --orange:#b8860b;
+            --red-light:#ef4444;
+            --red-dark:#dc2626;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:var(--bg);
+            font-family:'Inter',sans-serif;
+            color:var(--text);
+            padding:42px;
+        }
+
+        .container{
+            max-width:1600px;
+            margin:auto;
+        }
+
+        .header{
+            margin-bottom:28px;
+        }
+
+        .title{
+            font-size:42px;
+            font-weight:800;
+            color:var(--blue);
+            letter-spacing:-1.5px;
+            margin-bottom:12px;
+        }
+
+        .subtitle{
+            color:var(--muted);
+            font-size:16px;
+            line-height:1.7;
+        }
+
+        .legend{
+            background:white;
+            border:1px solid var(--border);
+            border-radius:20px;
+            padding:20px 24px;
+            margin-bottom:30px;
+            display:flex;
+            flex-wrap:wrap;
+            gap:22px;
+            box-shadow:0 6px 18px rgba(0,0,0,0.04);
+        }
+
+        .legend-item{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            color:#4b5563;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .dot{
+            width:12px;
+            height:12px;
+            border-radius:50%;
+        }
+
+        .dot-5{background:var(--green-dark);}
+        .dot-4{background:var(--green-light);}
+        .dot-3{background:var(--orange);}
+        .dot-2{background:var(--red-light);}
+        .dot-1{background:var(--red-dark);}
+
+        .table-card{
+            background:white;
+            border-radius:24px;
+            overflow:hidden;
+            border:1px solid var(--border);
+            box-shadow:0 10px 28px rgba(0,0,0,0.05);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        thead{
+            background:#f8fafc;
+        }
+
+        th{
+            text-align:left;
+            padding:22px;
+            color:#6b7280;
+            font-size:13px;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            border-bottom:1px solid var(--border);
+        }
+
+        td{
+            padding:24px 22px;
+            border-bottom:1px solid #f1f5f9;
+            vertical-align:top;
+        }
+
+        tr:hover{
+            background:#fafcff;
+            transition:0.2s ease;
+        }
+
+        .rank{
+            font-size:30px;
+            font-weight:800;
+            color:#d1d5db;
+        }
+
+        .conf-name{
+            font-size:20px;
+            font-weight:700;
+            margin-bottom:8px;
+        }
+
+        .conf-link{
+            text-decoration:none;
+            color:#2563eb;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .badges{
+            margin-top:12px;
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+        }
+
+        .badge{
+            padding:6px 10px;
+            border-radius:999px;
+            font-size:11px;
+            font-weight:800;
+            letter-spacing:0.4px;
+        }
+
+        .ieee{
+            background:#dbeafe;
+            color:#1d4ed8;
+        }
+
+        .springer{
+            background:#fef3c7;
+            color:#92400e;
+        }
+
+        .safe{
+            background:#dcfce7;
+            color:#166534;
+        }
+
+        .warning{
+            background:#fee2e2;
+            color:#b91c1c;
+        }
+
+        .deadline{
+            font-weight:700;
+            margin-bottom:8px;
+        }
+
+        .urgency{
+            display:inline-block;
+            padding:7px 12px;
+            border-radius:999px;
+            font-size:12px;
+            font-weight:700;
+        }
+
+        .urgent{
+            background:#fee2e2;
+            color:#b91c1c;
+        }
+
+        .mid{
+            background:#fef3c7;
+            color:#92400e;
+        }
+
+        .relaxed{
+            background:#dcfce7;
+            color:#166534;
+        }
+
+        .rating{
+            display:flex;
+            gap:6px;
+            margin-bottom:8px;
+        }
+
+        .rating-dot{
+            width:12px;
+            height:12px;
+            border-radius:50%;
+            background:#d1d5db;
+        }
+
+        .rating-dot.level-5{background:var(--green-dark);}
+        .rating-dot.level-4{background:var(--green-light);}
+        .rating-dot.level-3{background:var(--orange);}
+        .rating-dot.level-2{background:var(--red-light);}
+        .rating-dot.level-1{background:var(--red-dark);}
+
+        .score{
+            font-weight:800;
+            color:#374151;
+        }
+
+        .notes{
+            color:#4b5563;
+            line-height:1.7;
+            font-size:14px;
+        }
+
+        .section{
+            background:#f8fafc;
+            color:#6b7280;
+            font-size:13px;
+            font-weight:800;
+            letter-spacing:1px;
+            text-transform:uppercase;
+            padding:14px 22px;
+            border-top:1px solid var(--border);
+            border-bottom:1px solid var(--border);
+        }
+
+
+        @media(max-width:1200px){
+
+            body{
+                padding:18px;
+            }
+
+            table{
+                display:block;
+                overflow-x:auto;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="title">
+            CONFERENCE LIST — JWT VS SESSION AUTH PAPER
+        </div>
+
+        <div class="subtitle">
+            Sorted by submission deadline first, then by strategic priority.<br>
+            Systems Security · Authentication Architecture · Performance Engineering · Academic Systems
+        </div>
+
+    </div>
+
+    <div class="legend">
+
+        <div class="legend-item">
+            <div class="dot dot-5"></div>
+            5 — Excellent target
+        </div>
+
+        <div class="legend-item">
+            <div class="dot dot-4"></div>
+            4 — Very good fit
+        </div>
+
+        <div class="legend-item">
+            <div class="dot dot-3"></div>
+            3 — Safe / moderate
+        </div>
+
+        <div class="legend-item">
+            <div class="dot dot-2"></div>
+            2 — Weak / backup
+        </div>
+
+        <div class="legend-item">
+            <div class="dot dot-1"></div>
+            1 — Poor fit
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Conference</th>
+                <th>Venue</th>
+                <th>Publisher / Indexing</th>
+                <th>Deadline</th>
+                <th>Rating</th>
+                <th>Why It Fits</th>
+            </tr>
+            </thead>
+
+            <tbody id="conferenceTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
+
